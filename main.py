@@ -1,14 +1,20 @@
+"""One late-reply excuse, delivered as a plain text file."""
+
 import os
+from pathlib import Path
 
-ENTRY = "Sorry — your text got buried under 63 photos of my aunt's new air fryer, and by the time I excavated it, replying felt like archaeology."
+# tightened: exact photo count up front, punchline parked on the last word
+ENTRY = (
+    "Sorry, your text got buried under 214 family-group photos of my "
+    "aunt's tomatoes, and by the time I dug it out, the tomatoes had a sequel."
+)
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def drop_the_excuse() -> None:
+    outbox = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    outbox.mkdir(parents=True, exist_ok=True)
+    (outbox / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    drop_the_excuse()
